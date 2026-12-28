@@ -1,6 +1,11 @@
 {
   "values": [
     "deepmachines:submarine",
-    "deepmachines:farm_robot"
+    "deepmachines:farm_robot",
+    "deepmachines:shark",
+    "deepmachines:angler_fish",
+    "deepmachines:electric_jellyfish",
+    "deepmachines:kraken",
+    "deepmachines:kraken_arm"
   ]
 }

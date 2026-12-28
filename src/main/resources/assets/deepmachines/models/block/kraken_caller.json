@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "deepmachines:block/kraken_caller_top",
+    "bottom": "deepmachines:block/machine_bottom",
+    "side": "deepmachines:block/kraken_caller_side"
+  }
+}

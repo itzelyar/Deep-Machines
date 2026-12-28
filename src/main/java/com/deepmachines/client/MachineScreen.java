@@ -24,7 +24,7 @@ import java.util.List;
 public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private static final Identifier TEXTURE = DeepMachines.id("textures/gui/machine.png");
     private static final int BAR_X = 9, BAR_Y = 18, BAR_W = 12, BAR_H = 50;
-    private static final int GRID_X = 30, GRID_Y = 19, GRID = 23, COLUMNS = 6;
+    private static final int GRID_X = 27, GRID_Y = 16, GRID_W = 20, GRID_H = 18, COLUMNS = 7;
 
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -70,12 +70,12 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case WORKSHOP -> {
                 for (int i = 0; i < Product.ALL.size(); i++) {
                     Product product = Product.ALL.get(i);
-                    int x = GRID_X + i % COLUMNS * GRID, y = GRID_Y + i / COLUMNS * GRID;
-                    boolean can = this.can(product), hover = this.over(mouseX, mouseY, x, y, 20, 20);
-                    this.part(g, x, y, !can ? 216 : hover ? 196 : 176, 72, 20, 20);
+                    int x = GRID_X + i % COLUMNS * GRID_W, y = GRID_Y + i / COLUMNS * GRID_H;
+                    boolean can = this.can(product), hover = this.over(mouseX, mouseY, x, y, 18, 18);
+                    this.part(g, x, y, !can ? 216 : hover ? 196 : 176, 96, 18, 18);
                     ItemStack stack = product.make();
-                    g.item(stack, this.leftPos + x + 2, this.topPos + y + 2);
-                    if (!can) g.fill(this.leftPos + x + 1, this.topPos + y + 1, this.leftPos + x + 19, this.topPos + y + 19, 0x80505A64);
+                    g.item(stack, this.leftPos + x + 1, this.topPos + y + 1);
+                    if (!can) g.fill(this.leftPos + x + 1, this.topPos + y + 1, this.leftPos + x + 17, this.topPos + y + 17, 0x80505A64);
                 }
             }
             default -> {}
@@ -143,7 +143,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         ItemStack made = product.make();
         List<Component> lines = new ArrayList<>();
         lines.add(product.count() > 1 ? Component.literal(product.count() + "x ").append(made.getHoverName()) : made.getHoverName().copy());
-        lines.add(Component.translatable(made.getItem().getDescriptionId() + ".info").withStyle(s -> s.withColor(0x7FC8E8)));
+        if (!(made.getItem() instanceof net.minecraft.world.item.BlockItem)) lines.add(Component.translatable(made.getItem().getDescriptionId() + ".info").withStyle(s -> s.withColor(0x7FC8E8)));
         for (Product.Part part : product.parts()) {
             Item item = part.item().get();
             int have = Product.count(this.menu.inventory, item);
@@ -156,7 +156,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     private int product(int mouseX, int mouseY) {
         if (this.menu.kind != MachineKind.WORKSHOP) return -1;
-        for (int i = 0; i < Product.ALL.size(); i++) if (this.over(mouseX, mouseY, GRID_X + i % COLUMNS * GRID, GRID_Y + i / COLUMNS * GRID, 20, 20)) return i;
+        for (int i = 0; i < Product.ALL.size(); i++) if (this.over(mouseX, mouseY, GRID_X + i % COLUMNS * GRID_W, GRID_Y + i / COLUMNS * GRID_H, 18, 18)) return i;
         return -1;
     }
 

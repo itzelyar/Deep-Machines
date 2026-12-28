@@ -27,6 +27,19 @@ public final class Config {
             .comment("Damage of harpoons and torpedoes")
             .defineInRange("weaponDamage", 1.0, 0.0, 100.0);
 
+    public static final ForgeConfigSpec.BooleanValue SEA_MONSTERS = B
+            .comment("true = sharks, angler fish and electric jellyfish live in the ocean")
+            .define("seaMonsters", true);
+    public static final ForgeConfigSpec.DoubleValue MONSTER_DAMAGE = B
+            .comment("Damage of the sea monsters and the Kraken. 1.0 = hard, 0.5 = half as much")
+            .defineInRange("monsterDamage", 1.0, 0.0, 100.0);
+    public static final ForgeConfigSpec.DoubleValue KRAKEN_HEALTH = B
+            .comment("Health of the Kraken and its arms. 1.0 = hard, 0.5 = half as much")
+            .defineInRange("krakenHealth", 1.0, 0.05, 100.0);
+    public static final ForgeConfigSpec.BooleanValue SITES = B
+            .comment("true = there are sunken ships and old labs in new parts of the ocean")
+            .define("shipsAndLabs", true);
+
     public static final ForgeConfigSpec SPEC = B.build();
 
     public static int use(int power) { return (int) Math.ceil(power * POWER_USE.get()); }

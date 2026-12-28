@@ -1,0 +1,25 @@
+{
+  "parent": "deepmachines:lab",
+  "display": {
+    "icon": {
+      "id": "deepmachines:kraken_core"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.kraken.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.kraken.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

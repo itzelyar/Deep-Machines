@@ -53,14 +53,17 @@ import java.util.function.Predicate;
 
 /** You steer it with your eyes. It has air, light, a chest and a battery, and room for two. */
 public class Submarine extends Mob implements HasCustomInventoryScreen {
-    public static final int MAX_ENERGY = 24000;
-    public static final int DRILL_ARM = 1, LAUNCHER = 2, PLATES = 4;
+    public static final int MAX_ENERGY = 24000, BIG_ENERGY = 60000;
+    public static final int DRILL_ARM = 1, LAUNCHER = 2, PLATES = 4, BATTERY = 8, CORE = 16;
     private static final int COAL_ENERGY = 1600, MOVE_POWER = 2, DRILL_POWER = 12, TORPEDO_POWER = 200, TORPEDO_TICKS = 25;
     private static final double HEALTH = 80.0, PLATES_HEALTH = 160.0, ARMOR = 6.0, PLATES_ARMOR = 16.0;
 
     private static final EntityDataAccessor<Integer> DATA_ENERGY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_UPGRADES = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_TORPEDOES = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> DATA_PULL_X = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_PULL_Y = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_PULL_Z = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> DATA_DRILLING = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
 
     private final SimpleContainer chest = new SimpleContainer(27) {
@@ -87,9 +90,14 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
         builder.define(DATA_UPGRADES, 0);
         builder.define(DATA_TORPEDOES, 0);
         builder.define(DATA_DRILLING, false);
+        builder.define(DATA_PULL_X, 0.0F);
+        builder.define(DATA_PULL_Y, 0.0F);
+        builder.define(DATA_PULL_Z, 0.0F);
     }
 
     public int getEnergy() { return this.level().isClientSide() ? this.entityData.get(DATA_ENERGY) : this.energy; }
+
+    public int getMaxEnergy() { return this.has(BATTERY) ? BIG_ENERGY : MAX_ENERGY; }
 
     public boolean has(int upgrade) { return (this.entityData.get(DATA_UPGRADES) & upgrade) != 0; }
 
@@ -98,9 +106,26 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
     public boolean isDrilling() { return this.entityData.get(DATA_DRILLING); }
 
     public int charge(int amount) {
-        int taken = Math.max(0, Math.min(amount, MAX_ENERGY - this.energy));
+        int taken = Math.max(0, Math.min(amount, this.getMaxEnergy() - this.energy));
         this.energy += taken;
         return taken;
+    }
+
+    /** A shock. */
+    public void drain(int amount) { this.energy = Math.max(0, this.energy - amount); }
+
+    // Only the computer of the driver moves the submarine. So when something pulls it, everybody has to know.
+    private Vec3 pull = Vec3.ZERO;
+
+    /** Pulls or pushes the submarine in this tick. A big push goes on for some ticks. */
+    public void pull(Vec3 way) { this.pull = this.pull.add(way); }
+
+    private void sendPull() {
+        this.entityData.set(DATA_PULL_X, (float) this.pull.x);
+        this.entityData.set(DATA_PULL_Y, (float) this.pull.y);
+        this.entityData.set(DATA_PULL_Z, (float) this.pull.z);
+        if (!(this.getControllingPassenger() instanceof Player)) this.setDeltaMovement(this.getDeltaMovement().add(this.pull.scale(0.5)));
+        this.pull = this.pull.lengthSqr() < 0.01 ? Vec3.ZERO : this.pull.scale(0.5);
     }
 
     // ------------------------------------------------------------------ driving (on the computer of the driver)
@@ -135,6 +160,10 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
     public void travel(Vec3 input) {
         if (this.isInWater()) {
             float speed = this.getEnergy() > 0 ? 0.095F : 0.02F; // without power it is very slow, but you can always come up
+            if (this.getControllingPassenger() != null) {
+                Vec3 pulled = new Vec3(this.entityData.get(DATA_PULL_X), this.entityData.get(DATA_PULL_Y), this.entityData.get(DATA_PULL_Z));
+                if (pulled.lengthSqr() > 1.0E-5) this.setDeltaMovement(this.getDeltaMovement().add(pulled.scale(0.5)));
+            }
             this.travelFlying(input, speed, speed, speed);
         } else {
             super.travel(Vec3.ZERO); // it falls and lies on the ground
@@ -166,6 +195,8 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
 
     private void serverTick(ServerLevel level) {
         if (this.reload > 0) this.reload--;
+        if (this.has(CORE)) this.energy = this.getMaxEnergy();
+        this.sendPull();
         for (Entity e : this.getPassengers()) {
             if (!(e instanceof LivingEntity rider)) continue;
             rider.setAirSupply(rider.getMaxAirSupply());
@@ -204,6 +235,12 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
         if (this.energy <= 0) {
             this.entityData.set(DATA_DRILLING, false);
             return;
+        }
+        if (this.tickCount % 10 == 0) { // it also hurts monsters in front of it
+            Vec3 tip = this.position().add(0.0, 1.0, 0.0).add(driver.getLookAngle().scale(2.6));
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(tip, tip).inflate(1.4), e -> e != this && !this.hasPassenger(e) && !(e instanceof Player))) {
+                e.hurtServer(level, level.damageSources().playerAttack(driver), 7.0F);
+            }
         }
         if (this.tickCount % 3 != 0) return;
         Vec3 look = driver.getLookAngle(), from = this.position().add(0.0, 1.0, 0.0);
@@ -262,7 +299,7 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        int upgrade = stack.is(DeepMachines.DRILL_ARM.get()) ? DRILL_ARM : stack.is(DeepMachines.TORPEDO_LAUNCHER.get()) ? LAUNCHER : stack.is(DeepMachines.ARMOR_PLATES.get()) ? PLATES : 0;
+        int upgrade = stack.is(DeepMachines.DRILL_ARM.get()) ? DRILL_ARM : stack.is(DeepMachines.TORPEDO_LAUNCHER.get()) ? LAUNCHER : stack.is(DeepMachines.ARMOR_PLATES.get()) ? PLATES : stack.is(DeepMachines.BIG_BATTERY.get()) ? BATTERY : stack.is(DeepMachines.KRAKEN_CORE.get()) ? CORE : 0;
         if (upgrade != 0 && !this.has(upgrade)) {
             if (!this.level().isClientSide()) {
                 this.setUpgrades(this.entityData.get(DATA_UPGRADES) | upgrade);
@@ -272,7 +309,7 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
             }
             return InteractionResult.SUCCESS;
         }
-        if (stack.is(ItemTags.COALS) && this.getEnergy() <= MAX_ENERGY - COAL_ENERGY) {
+        if (stack.is(ItemTags.COALS) && this.getEnergy() <= this.getMaxEnergy() - COAL_ENERGY) {
             if (!this.level().isClientSide()) {
                 this.charge(COAL_ENERGY);
                 stack.consume(1, player);
@@ -330,7 +367,7 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
     public void fromItem(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         this.setUpgrades(tag.getIntOr("Upgrades", 0));
-        this.energy = Math.clamp(tag.getIntOr("Energy", 0), 0, MAX_ENERGY);
+        this.energy = Math.clamp(tag.getIntOr("Energy", 0), 0, this.getMaxEnergy());
         this.setHealth(Math.max(1.0F, tag.getIntOr("Health", (int) HEALTH)));
         this.entityData.set(DATA_ENERGY, this.energy);
         if (stack.has(DataComponents.CUSTOM_NAME)) this.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
@@ -374,6 +411,8 @@ public class Submarine extends Mob implements HasCustomInventoryScreen {
             if (this.has(DRILL_ARM)) this.drop(level, new ItemStack(DeepMachines.DRILL_ARM.get()));
             if (this.has(LAUNCHER)) this.drop(level, new ItemStack(DeepMachines.TORPEDO_LAUNCHER.get()));
             if (this.has(PLATES)) this.drop(level, new ItemStack(DeepMachines.ARMOR_PLATES.get()));
+            if (this.has(BATTERY)) this.drop(level, new ItemStack(DeepMachines.BIG_BATTERY.get()));
+            if (this.has(CORE)) this.drop(level, new ItemStack(DeepMachines.KRAKEN_CORE.get()));
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.0, this.getZ(), 6, 1.0, 0.6, 1.0, 0.0);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
             this.discard();

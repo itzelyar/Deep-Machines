@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "deepmachines:block/deep_lamp"
+    }
+  }
+}

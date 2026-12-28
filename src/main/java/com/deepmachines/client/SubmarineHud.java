@@ -78,7 +78,7 @@ public final class SubmarineHud {
 
             int x = 10, y = height - 66, w = 74;
             g.fill(x - 6, y - 6, x + w + 6, y + 58, 0xC0101820);
-            float power = sub.getEnergy() / (float) Submarine.MAX_ENERGY, health = sub.getHealth() / sub.getMaxHealth();
+            float power = sub.getEnergy() / (float) sub.getMaxEnergy(), health = sub.getHealth() / sub.getMaxHealth();
             boolean blink = System.currentTimeMillis() / 400 % 2 == 0;
             g.text(mc.font, Component.translatable("hud.deepmachines.battery", Math.round(power * 100.0F)), x, y, power < 0.15F && blink ? 0xFFFF5040 : 0xFFFFD24A, true);
             bar(g, x, y + 10, w, power, 0xFFFFC030);

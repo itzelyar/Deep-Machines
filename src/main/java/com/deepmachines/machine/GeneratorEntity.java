@@ -1,6 +1,7 @@
 package com.deepmachines.machine;
 
 import com.deepmachines.Config;
+import com.deepmachines.DeepMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -11,9 +12,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Burns coal (or anything else that burns) and gives power to all machines it can reach. */
+/** Burns coal (or anything else that burns, and with a Kraken Core it never stops) and gives power to all machines it can reach. */
 public class GeneratorEntity extends MachineEntity {
-    private static final int MOST_PER_TICK = 200, ENOUGH = 20;
+    private static final int CORE_POWER = 5, MOST_PER_TICK = 400, ENOUGH = 20;
     private List<BlockPos> machines = List.of();
 
     public GeneratorEntity(BlockPos pos, BlockState state) { super(MachineKind.GENERATOR, pos, state); }
@@ -26,10 +27,15 @@ public class GeneratorEntity extends MachineEntity {
             this.extra = this.machines.size();
         }
         int power = Config.GENERATOR_POWER.get();
+        boolean core = this.items.get(0).is(DeepMachines.KRAKEN_CORE.get());
+        if (core) {
+            power *= CORE_POWER;
+            this.progress = this.maxProgress = 100; // it burns forever
+        }
         boolean room = this.energy + power <= this.kind.maxEnergy;
         if (this.progress <= 0 && room) this.light(level);
         if (this.progress > 0 && room) { // a full generator saves its coal
-            this.progress--;
+            if (!core) this.progress--;
             this.energy += power;
             this.setChanged();
         }
@@ -70,7 +76,7 @@ public class GeneratorEntity extends MachineEntity {
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) { return this.level != null && this.level.fuelValues().isFuel(stack); }
+    public boolean canPlaceItem(int slot, ItemStack stack) { return this.level != null && (this.level.fuelValues().isFuel(stack) || stack.is(DeepMachines.KRAKEN_CORE.get())); }
 
     @Override
     protected boolean isOutput(int slot) { return this.items.get(slot).is(Items.BUCKET); }

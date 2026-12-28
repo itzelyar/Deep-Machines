@@ -41,7 +41,7 @@ public class MachineMenu extends AbstractContainerMenu {
         this.machine = machine;
         switch (kind) {
             case GENERATOR -> this.addSlot(new Slot(container, 0, 80, 44) {
-                @Override public boolean mayPlace(ItemStack stack) { return inventory.player.level().fuelValues().isFuel(stack); }
+                @Override public boolean mayPlace(ItemStack stack) { return inventory.player.level().fuelValues().isFuel(stack) || stack.is(DeepMachines.KRAKEN_CORE.get()); }
             });
             case DRILL -> {
                 for (int i = 0; i < 9; i++) this.output(container, i, 62 + i % 3 * 18, 17 + i / 3 * 18);

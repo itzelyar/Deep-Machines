@@ -21,7 +21,7 @@ public class ChargerEntity extends MachineEntity {
 
     @Override
     protected void tick(ServerLevel level, BlockPos pos, BlockState state) {
-        if (this.time % 10 == 0) this.close = level.getEntitiesOfClass(Submarine.class, new AABB(pos).inflate(RANGE), s -> s.isAlive() && s.getEnergy() < Submarine.MAX_ENERGY);
+        if (this.time % 10 == 0) this.close = level.getEntitiesOfClass(Submarine.class, new AABB(pos).inflate(RANGE), s -> s.isAlive() && s.getEnergy() < s.getMaxEnergy());
         this.extra = 0;
         for (Submarine sub : this.close) {
             if (sub.isRemoved() || this.energy <= 0) continue;

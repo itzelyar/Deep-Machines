@@ -1,0 +1,25 @@
+{
+  "parent": "deepmachines:ship",
+  "display": {
+    "icon": {
+      "id": "minecraft:conduit"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.lab.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.lab.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

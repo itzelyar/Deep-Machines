@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:diver",
+  "display": {
+    "icon": {
+      "id": "deepmachines:angler_light"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.angler.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.angler.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:angler_light"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

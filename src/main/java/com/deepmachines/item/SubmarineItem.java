@@ -54,11 +54,13 @@ public class SubmarineItem extends InfoItem {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, display, tooltip, flag);
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        tooltip.accept(Component.translatable("tooltip.deepmachines.battery", tag.getIntOr("Energy", 0) * 100 / Submarine.MAX_ENERGY).withStyle(s -> s.withColor(0xFFD24A)));
+        tooltip.accept(Component.translatable("tooltip.deepmachines.battery", tag.getIntOr("Energy", 0) * 100 / ((tag.getIntOr("Upgrades", 0) & Submarine.BATTERY) != 0 ? Submarine.BIG_ENERGY : Submarine.MAX_ENERGY)).withStyle(s -> s.withColor(0xFFD24A)));
         int upgrades = tag.getIntOr("Upgrades", 0);
         if ((upgrades & Submarine.DRILL_ARM) != 0) tooltip.accept(line("drill_arm"));
         if ((upgrades & Submarine.LAUNCHER) != 0) tooltip.accept(line("torpedo_launcher"));
         if ((upgrades & Submarine.PLATES) != 0) tooltip.accept(line("armor_plates"));
+        if ((upgrades & Submarine.BATTERY) != 0) tooltip.accept(line("big_battery"));
+        if ((upgrades & Submarine.CORE) != 0) tooltip.accept(line("kraken_core"));
     }
 
     private static Component line(String item) { return Component.literal("+ ").append(Component.translatable("item.deepmachines." + item)).withStyle(s -> s.withColor(0xAAAAAA)); }

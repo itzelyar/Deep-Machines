@@ -27,12 +27,24 @@ public final class ClientEvents {
         event.registerLayerDefinition(FarmRobotRenderer.LAYER, Shapes::farm_robot);
         event.registerLayerDefinition(SeaShotRenderer.HARPOON, Shapes::harpoon);
         event.registerLayerDefinition(SeaShotRenderer.TORPEDO, Shapes::torpedo);
+        event.registerLayerDefinition(SeaShotRenderer.ROCK, Shapes::rock);
+        event.registerLayerDefinition(SeaMonsterRenderer.SHARK, Shapes::shark);
+        event.registerLayerDefinition(SeaMonsterRenderer.ANGLER, Shapes::angler_fish);
+        event.registerLayerDefinition(SeaMonsterRenderer.JELLYFISH, Shapes::electric_jellyfish);
+        event.registerLayerDefinition(SeaMonsterRenderer.KRAKEN, Shapes::kraken);
+        event.registerLayerDefinition(KrakenArmRenderer.PIECE, Shapes::kraken_piece);
+        event.registerLayerDefinition(KrakenArmRenderer.TIP, Shapes::kraken_tip);
     }
 
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DeepMachines.SUBMARINE.get(), SubmarineRenderer::new);
         event.registerEntityRenderer(DeepMachines.FARM_ROBOT.get(), FarmRobotRenderer::new);
+        event.registerEntityRenderer(DeepMachines.SHARK.get(), c -> new SeaMonsterRenderer<>(c, SeaMonsterRenderer.SHARK, "shark", 0.7F));
+        event.registerEntityRenderer(DeepMachines.ANGLER_FISH.get(), c -> new SeaMonsterRenderer<>(c, SeaMonsterRenderer.ANGLER, "angler_fish", 0.0F));
+        event.registerEntityRenderer(DeepMachines.JELLYFISH.get(), c -> new SeaMonsterRenderer<>(c, SeaMonsterRenderer.JELLYFISH, "electric_jellyfish", 0.3F));
+        event.registerEntityRenderer(DeepMachines.KRAKEN.get(), c -> new SeaMonsterRenderer<>(c, SeaMonsterRenderer.KRAKEN, "kraken", 2.0F));
+        event.registerEntityRenderer(DeepMachines.KRAKEN_ARM.get(), KrakenArmRenderer::new);
         event.registerEntityRenderer(DeepMachines.SEA_SHOT.get(), SeaShotRenderer::new);
     }
 }

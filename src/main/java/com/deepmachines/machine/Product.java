@@ -30,6 +30,10 @@ public record Product(Supplier<Item> item, int count, int basePower, List<Part> 
             new Product(() -> DeepMachines.TORPEDO_LAUNCHER.get(), 1, 12000, List.of(p(() -> DeepMachines.MACHINE_FRAME.get(), 1), p(() -> DeepMachines.TITANIUM_INGOT.get(), 5), p(Items.DISPENSER, 1))),
             new Product(() -> DeepMachines.TORPEDO.get(), 4, 2000, List.of(p(Items.IRON_INGOT, 2), p(Items.GUNPOWDER, 3), p(Items.REDSTONE, 1))),
             new Product(() -> DeepMachines.ARMOR_PLATES.get(), 1, 15000, List.of(p(() -> DeepMachines.TITANIUM_INGOT.get(), 12), p(Items.IRON_BLOCK, 2))),
+            new Product(() -> DeepMachines.SONAR.get(), 1, 5000, List.of(p(Items.COMPASS, 1), p(Items.COPPER_INGOT, 6), p(Items.REDSTONE, 4), p(Items.GLASS, 2))),
+            new Product(() -> DeepMachines.SHARK_SWORD.get(), 1, 8000, List.of(p(() -> DeepMachines.SHARK_TOOTH.get(), 8), p(() -> DeepMachines.TITANIUM_INGOT.get(), 3), p(Items.STICK, 1))),
+            new Product(() -> DeepMachines.BIG_BATTERY.get(), 1, 15000, List.of(p(() -> DeepMachines.BATTERY_PART.get(), 6), p(() -> DeepMachines.TITANIUM_INGOT.get(), 3), p(Items.COPPER_INGOT, 8))),
+            new Product(() -> DeepMachines.DEEP_LAMP.get().asItem(), 8, 1000, List.of(p(() -> DeepMachines.ANGLER_LIGHT.get(), 1), p(Items.GLASS, 4))),
             new Product(() -> DeepMachines.SPEED_UPGRADE.get(), 1, 5000, List.of(p(() -> DeepMachines.TITANIUM_INGOT.get(), 2), p(Items.GOLD_INGOT, 4), p(Items.REDSTONE, 4))));
 
     public int power() { return Math.min(MachineKind.WORKSHOP.maxEnergy, Config.use(this.basePower)); }

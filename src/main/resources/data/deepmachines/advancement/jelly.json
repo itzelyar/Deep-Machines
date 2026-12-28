@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:diver",
+  "display": {
+    "icon": {
+      "id": "deepmachines:battery_part"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.jelly.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.jelly.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:battery_part"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

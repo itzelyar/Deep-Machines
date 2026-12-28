@@ -35,10 +35,33 @@ Works in single player and on servers (everybody needs the mod).
 | Farm Robot | Harvests and plants again, and brings everything to the nearest chest. Right-click it: this place is its home. Sneak + right-click: take it back |
 | Speed Upgrade | For drills, crushers and pumps, up to 4 in each |
 
+| Sonar | Right-click: finds the nearest sunken ship and old lab |
+| Big Submarine Battery | Right-click your submarine with it: 2.5 times as much power |
+| Shark Sword | 9 damage, and a lot more in the water |
+| Deep Lamp | A bright lamp that works under water |
+
+## The deep ocean
+| Monster | Be careful | Drops |
+|---|---|---|
+| Shark | Circles around you, then comes very fast. Go to the side! | Shark teeth |
+| Angler Fish | Far away you only see its light. It bites and makes everything dark | Angler light |
+| Electric Jellyfish | Glows brighter, then shocks everything within 5 blocks. Submarines lose power | Battery parts |
+
+**Sunken ships** and **old labs** are in new parts of the ocean (places where nobody was before).
+
+## The Kraken (boss)
+1. Find an old lab with the Sonar.
+2. Right-click the machine in the middle with 3 battery parts.
+3. The head is protected by the arms. **Cut off all arms**, then hit the head while it is weak.
+4. It grows new arms two times (6, 7, 8) and gets new attacks. Red marks show where it will hit.
+5. If it grabs you, hit the arm that holds you.
+
+Everybody in the fight gets a **Kraken Core**: in a generator it runs forever, 5 times as strong. In a submarine the battery is never empty.
+
 **Titanium** for the best things is only under the ocean.
 
 ## Settings
-`config/deepmachines-common.toml`: power, speed of the machines, size of drill holes and pumps, damage.
+`config/deepmachines-common.toml`: power, speed of the machines, size of drill holes and pumps, damage, sea monsters, health of the Kraken.
 
 ## Build it
 Every push builds the jar with GitHub Actions: *Actions* tab, newest run, download `deepmachines-jar`.

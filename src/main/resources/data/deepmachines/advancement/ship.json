@@ -1,0 +1,25 @@
+{
+  "parent": "deepmachines:submarine",
+  "display": {
+    "icon": {
+      "id": "deepmachines:deep_lamp"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.ship.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.ship.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
