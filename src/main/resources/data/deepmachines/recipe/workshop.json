@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CTC",
+    "IMI",
+    "RIR"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "T": "minecraft:crafting_table",
+    "I": "minecraft:iron_ingot",
+    "M": "deepmachines:machine_frame",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "deepmachines:workshop",
+    "count": 1
+  }
+}

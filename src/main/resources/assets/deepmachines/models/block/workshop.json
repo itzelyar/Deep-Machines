@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "deepmachines:block/workshop_top",
+    "bottom": "deepmachines:block/machine_bottom",
+    "side": "deepmachines:block/workshop_side",
+    "front": "deepmachines:block/workshop_front"
+  }
+}

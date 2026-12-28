@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:root",
+  "display": {
+    "icon": {
+      "id": "deepmachines:raw_titanium"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.titanium.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.titanium.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:raw_titanium"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

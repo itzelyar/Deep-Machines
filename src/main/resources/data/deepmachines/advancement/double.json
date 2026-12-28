@@ -1,0 +1,37 @@
+{
+  "parent": "deepmachines:power",
+  "display": {
+    "icon": {
+      "id": "deepmachines:iron_dust"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.double.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.double.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:iron_dust",
+              "deepmachines:gold_dust",
+              "deepmachines:copper_dust",
+              "deepmachines:titanium_dust"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

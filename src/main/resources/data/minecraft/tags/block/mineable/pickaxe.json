@@ -1,0 +1,15 @@
+{
+  "values": [
+    "deepmachines:generator",
+    "deepmachines:drill",
+    "deepmachines:crusher",
+    "deepmachines:workshop",
+    "deepmachines:pump",
+    "deepmachines:charger",
+    "deepmachines:cable",
+    "deepmachines:conveyor",
+    "deepmachines:titanium_ore",
+    "deepmachines:deepslate_titanium_ore",
+    "deepmachines:drill_pipe"
+  ]
+}

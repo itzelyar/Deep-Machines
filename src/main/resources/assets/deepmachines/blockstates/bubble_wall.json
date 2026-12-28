@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "deepmachines:block/bubble_wall"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:root",
+  "display": {
+    "icon": {
+      "id": "deepmachines:generator"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.power.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.power.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:generator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

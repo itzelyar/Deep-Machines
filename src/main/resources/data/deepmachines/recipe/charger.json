@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CLC",
+    "RMR",
+    "ICI"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:lightning_rod",
+    "R": "minecraft:redstone",
+    "M": "deepmachines:machine_frame",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "deepmachines:charger",
+    "count": 1
+  }
+}

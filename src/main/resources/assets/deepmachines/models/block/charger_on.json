@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "deepmachines:block/charger_top",
+    "bottom": "deepmachines:block/machine_bottom",
+    "side": "deepmachines:block/charger_side",
+    "front": "deepmachines:block/charger_front_on"
+  }
+}

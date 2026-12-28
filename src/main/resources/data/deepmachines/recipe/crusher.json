@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IPI",
+    "FMF",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "F": "minecraft:flint",
+    "M": "deepmachines:machine_frame",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "deepmachines:crusher",
+    "count": 1
+  }
+}

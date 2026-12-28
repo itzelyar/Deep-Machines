@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:power",
+  "display": {
+    "icon": {
+      "id": "deepmachines:drill"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.drill.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.drill.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:drill"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

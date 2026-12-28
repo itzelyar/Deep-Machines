@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "head=false": {
+      "model": "deepmachines:block/drill_pipe"
+    },
+    "head=true": {
+      "model": "deepmachines:block/drill_head"
+    }
+  }
+}

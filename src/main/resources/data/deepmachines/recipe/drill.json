@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IMI",
+    "RPR",
+    " D "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "M": "deepmachines:machine_frame",
+    "R": "minecraft:redstone",
+    "P": "minecraft:iron_pickaxe",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "deepmachines:drill",
+    "count": 1
+  }
+}

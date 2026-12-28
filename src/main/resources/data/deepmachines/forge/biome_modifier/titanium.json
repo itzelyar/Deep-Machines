@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_ocean",
+  "features": [
+    "deepmachines:titanium_sea_floor",
+    "deepmachines:titanium_deep"
+  ],
+  "step": "underground_ores"
+}

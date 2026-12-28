@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "deepmachines:item/farm_robot"
+  }
+}

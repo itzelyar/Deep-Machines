@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GBG",
+    "CMC",
+    "IRI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "B": "minecraft:bucket",
+    "C": "minecraft:copper_ingot",
+    "M": "deepmachines:machine_frame",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "deepmachines:pump",
+    "count": 1
+  }
+}

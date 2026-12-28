@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:workshop",
+  "display": {
+    "icon": {
+      "id": "deepmachines:submarine"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.submarine.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.submarine.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:submarine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

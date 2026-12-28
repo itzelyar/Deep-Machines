@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "group": "titanium_ingot",
+  "ingredient": "deepmachines:raw_titanium",
+  "result": {
+    "id": "deepmachines:titanium_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

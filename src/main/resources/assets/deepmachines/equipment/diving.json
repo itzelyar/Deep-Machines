@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "deepmachines:diving"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "deepmachines:diving"
+      }
+    ]
+  }
+}

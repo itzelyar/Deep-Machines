@@ -1,0 +1,34 @@
+{
+  "parent": "deepmachines:submarine",
+  "display": {
+    "icon": {
+      "id": "deepmachines:torpedo_launcher"
+    },
+    "title": {
+      "translate": "advancement.deepmachines.war.title"
+    },
+    "description": {
+      "translate": "advancement.deepmachines.war.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepmachines:torpedo_launcher"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
